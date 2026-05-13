@@ -17,3 +17,42 @@
 Требуется реализовать обработку исключительных ситуаций, таких как попытка обработки пустых строк, передача null значений или ввод некорректных параметров. Требуется добавить всплывающие подсказки (tooltips). Код должен быть документирован с помощью XML-комментариев.
 
 Перед написанием бизнес-логики модулей шифрования необходимо составить тестовые сценарии и написать автотесты. Тесты должны покрывать позитивные сценарии (корректное шифрование/дешифрование с ключами разной длины), негативные сценарии (ошибки ввода) и граничные случаи (ключ из нулей, текст короче ключа).
+
+## Диаграмма вариантов использования
+
+```plantuml
+@startuml
+left to right direction
+
+actor "Пользователь" as User
+
+rectangle "Приложение 'Шифр Гронсфельда'" {
+    usecase "Ввод текста" as input_text
+    usecase "Ввод числового ключа" as input_key
+    usecase "Запуск шифрования" as encrypt
+    usecase "Запуск дешифрования" as decrypt
+    usecase "Просмотр/Копирование результата" as view_result
+    
+    usecase "Валидация ключа (только цифры)" as validate_key
+    usecase "Обработка ошибок" as handle_errors
+    usecase "Отображение всплывающих подсказок" as show_tips
+
+    User -- input_text
+    User -- input_key
+    User -- encrypt
+    User -- decrypt
+    User -- view_result
+
+    encrypt <.. validate_key : extends
+    decrypt <.. validate_key : extends
+
+    encrypt <.. handle_errors : extends
+    decrypt <.. handle_errors : extends
+
+    input_key <.. show_tips : extends
+    input_text <.. show_tips : extends
+}
+@enduml
+```
+
+![](diag.png)
